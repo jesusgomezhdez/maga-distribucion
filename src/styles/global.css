@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Hero entrance animations ─────────────────────────────── */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(48px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.anim-badge   { animation: heroFadeIn 0.8s ease 0.1s  both; }
+.anim-title1  { animation: heroFadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.25s both; }
+.anim-title2  { animation: heroFadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.4s  both; }
+.anim-divider { animation: heroFadeIn 0.8s ease 0.65s both; }
+.anim-text    { animation: heroFadeUp 0.8s ease 0.75s both; }
+.anim-cta     { animation: heroFadeUp 0.8s ease 0.9s  both; }
+.anim-scroll  { animation: heroFadeIn 1s ease 1.1s    both; }
+
+/* ── Scroll reveal ────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── WhatsApp pulse ───────────────────────────────────────── */
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 0 0 0    rgba(34, 197, 94, 0.45); }
+  60%      { box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); }
+}
+.wa-pulse { animation: waPulse 2.5s ease-in-out infinite; }
+
+/* ── Dot grid texture (tono azul primario) ────────────────── */
+.dot-grid {
+  background-image: radial-gradient(rgba(26, 48, 82, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Nav link underline animado ───────────────────────────── */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: #F4811F;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
